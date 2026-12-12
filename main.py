@@ -1,34 +1,31 @@
-# makefun anchor b2f4a6dd9986cbadd1716f356199c43f907ac6d2 round 34700756
-"""Write one short, warm letter to a friend after their first crypto mistake."""
+#!/usr/bin/env python3
+"""Write a short letter to a friend after their first crypto mistake."""
+
 import os
 
-LETTER = (
-    "Dear Sam,\n"
-    "\n"
-    "That sinking feeling, I know it. You copied the address, checked it "
-    "twice, pressed send, and then you saw it: one letter wrong, and your "
-    "first $40 of crypto gone to a place it can never come back from. I "
-    "lost $25 the same way two years ago, and I can still see myself "
-    "staring at the screen, waiting for it to undo itself. It never "
-    "does.\n"
-    "\n"
-    "Here is the one thing I wish someone had told me that night: never "
-    "send it all at once. Send a dollar first, wait until it lands, then "
-    "send the rest. One small test turns a disaster into a shrug. The "
-    "money is gone, but the lesson is cheap.\n"
-    "\n"
-    "You are not careless. You are new, and new can be fixed. Go again, "
-    "slowly this time.\n"
-    "\n"
-    "Your friend,\n"
-    "Alex"
-)
+LETTER = """Dear Dimas,
+
+I won't say the $214 will come back. It won't, and you know it.
+
+At 2:17 a.m. you bought what the group chat was shouting about, then panic-sold three hours later. That was your motor service money. I still keep a screenshot of my own red portfolio from years ago. I know that sick feeling.
+
+The mistake wasn't buying or selling. It was deciding alone at 2 a.m., tired and scared of missing out. My only rule now: no trades after midnight, and no money decisions alone while panicking.
+
+Tonight, write 214 on paper, fold it in a drawer, charge your phone in the kitchen, and eat something warm with both hands.
+
+The money isn't coming back, Dimas. But you will.
+
+- your friend
+"""
+
 
 def main():
-    os.makedirs("/output", mode=0o755, exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs("/output", exist_ok=True)
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LETTER)
-    os.chmod("/output/entry.txt", 0o644)
+    os.chmod(path, 0o644)
+
 
 if __name__ == "__main__":
     main()
